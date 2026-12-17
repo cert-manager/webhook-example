@@ -86,7 +86,6 @@ jobs:
           docker buildx create --name release-builder --use
           docker buildx build \
             --platform linux/amd64 \
-            --build-arg GO_VERSION=1.26.0 \
             --tag "ghcr.io/ru13en/cert-manager-webhook-123domain:${version}" \
             --tag "ghcr.io/ru13en/cert-manager-webhook-123domain:latest" \
             --metadata-file "$RUNNER_TEMP/build-metadata.json" \

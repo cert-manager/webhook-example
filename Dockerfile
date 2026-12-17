@@ -1,4 +1,4 @@
-ARG GO_VERSION=1.26.0
+ARG GO_VERSION=1.27.4
 FROM golang:${GO_VERSION}-alpine AS build_deps
 
 RUN apk add --no-cache git
