@@ -68,7 +68,10 @@ func (e *exampleSolver) addDNSAnswer(q dns.Question, msg *dns.Msg, req *dns.Msg)
 		}
 		msg.Answer = append(msg.Answer, rr)
 		return nil
+	// Any other record type, such as CNAME, does not exist here. Return an
+	// empty answer (NODATA). cert-manager looks up a CNAME record before the
+	// TXT record and treats a SERVFAIL response as an error.
 	default:
-		return fmt.Errorf("unimplemented record type %v", q.Qtype)
+		return nil
 	}
 }
